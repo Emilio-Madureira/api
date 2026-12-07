@@ -34,7 +34,8 @@ public class ProfessorService {
         return repository.save(existente);
     }
 
-public void deletar(Long id) {
-Professor existente = buscarPorId(id);
-repository.delete(existente);
+    public void deletar(Long id) {
+        Professor existente = buscarPorId(id);
+        repository.delete(existente);
+    }
 }
