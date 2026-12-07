@@ -18,8 +18,11 @@ public class Professor {
     @NotBlank(message = "O nome do professor é obrigatório")
     @Column(nullable = false)
     private String nome;
+
     @Email(message = "Formato de e-mail inválido")
+
     @NotBlank(message = "O e-mail é obrigatório")
+
     @Column(nullable = false, unique = true)
     private String email;
     @NotBlank(message = "A especialidade é obrigatória")
