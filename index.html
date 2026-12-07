@@ -133,12 +133,12 @@
 
 <body>
   <main>
-    <h1>API Escola</h1>
-    <p>Consulte o backend Spring Boot publicado em um servidor externo.</p>
+    <h1>Escola Nº 16-Kwaua</h1>
+    <p>Consulta e gerenciamento de estudantes.</p>
 
     <section class="panel">
       <h2>Conectar</h2>
-      <label for="baseUrl">URL pública da API</label>
+      <label for="baseUrl">Alunos</label>
       <input id="baseUrl" placeholder="https://sua-api.onrender.com">
       <div class="actions">
         <button id="saveUrl">Salvar URL</button>
@@ -147,19 +147,20 @@
     </section>
 
     <section class="panel">
-      <h2>Testar endpoint</h2>
+      <h2>Selecione a opção</h2>
       <div class="grid">
         <div>
-          <label for="method">Método</label>
+          <label for="method">Opção</label>
           <select id="method">
-            <option>GET</option>
-            <option>POST</option>
-            <option>PUT</option>
+            <option>Professor</option>
+            <option>Estudante</option>
+            <option>Classificação</option>
+            <option>Disciplina</option>
             <option>DELETE</option>
           </select>
         </div>
         <div>
-          <label for="path">Endpoint</label>
+          <label for="path">Ponto de acesso</label>
           <input id="path" value="/api/estudantes">
         </div>
       </div>
