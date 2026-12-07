@@ -1,135 +1,247 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>API Escola</title>
   <style>
-    :root { color-scheme: dark; --bg:#111827; --card:#1f2937; --line:#374151; --text:#f9fafb; --muted:#9ca3af; --accent:#60a5fa; --ok:#34d399; --error:#f87171; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); }
-    main { width:min(1100px,calc(100% - 32px)); margin:auto; padding:32px 0 64px; }
-    h1 { margin:0 0 8px; } h2 { font-size:18px; margin:0 0 16px; } p { color:var(--muted); }
-    .panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin-top:18px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
-    label { display:block; font-size:13px; color:var(--muted); margin-bottom:6px; }
-    input, select, textarea { width:100%; border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:#111827; color:var(--text); }
-    textarea { min-height:150px; resize:vertical; font-family:Consolas,"Courier New",monospace; }
-    button { border:0; border-radius:8px; padding:10px 14px; background:var(--accent); color:#09111f; font-weight:700; cursor:pointer; }
-    button.secondary { background:var(--line); color:var(--text); }
-    .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
-    .status { min-height:24px; margin-top:12px; color:var(--muted); }
-    .status.ok { color:var(--ok); } .status.error { color:var(--error); }
-    pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:0; }
+    :root {
+      color-scheme: dark;
+      --bg: #111827;
+      --card: #1f2937;
+      --line: #374151;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --accent: #60a5fa;
+      --ok: #34d399;
+      --error: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    main {
+      width: min(1100px, calc(100% - 32px));
+      margin: auto;
+      padding: 32px 0 64px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 0 0 16px;
+    }
+
+    p {
+      color: var(--muted);
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #111827;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: var(--accent);
+      color: #09111f;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: var(--line);
+      color: var(--text);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .status {
+      min-height: 24px;
+      margin-top: 12px;
+      color: var(--muted);
+    }
+
+    .status.ok {
+      color: var(--ok);
+    }
+
+    .status.error {
+      color: var(--error);
+    }
+
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin: 0;
+    }
   </style>
+
 </head>
+
 <body>
-<main>
-  <h1>API Escola</h1>
-  <p>Consulte o backend Spring Boot publicado em um servidor externo.</p>
+  <main>
+    <h1>API Escola</h1>
+    <p>Consulte o backend Spring Boot publicado em um servidor externo.</p>
 
-  <section class="panel">
-    <h2>Conectar</h2>
-    <label for="baseUrl">URL pública da API</label>
-    <input id="baseUrl" placeholder="https://sua-api.onrender.com">
-    <div class="actions">
-      <button id="saveUrl">Salvar URL</button>
-      <button class="secondary" id="clearUrl">Limpar</button>
-    </div>
-  </section>
-
-  <section class="panel">
-    <h2>Testar endpoint</h2>
-    <div class="grid">
-      <div>
-        <label for="method">Método</label>
-        <select id="method">
-          <option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option>
-        </select>
+    <section class="panel">
+      <h2>Conectar</h2>
+      <label for="baseUrl">URL pública da API</label>
+      <input id="baseUrl" placeholder="https://sua-api.onrender.com">
+      <div class="actions">
+        <button id="saveUrl">Salvar URL</button>
+        <button class="secondary" id="clearUrl">Limpar</button>
       </div>
-      <div>
-        <label for="path">Endpoint</label>
-        <input id="path" value="/api/estudantes">
+    </section>
+
+    <section class="panel">
+      <h2>Testar endpoint</h2>
+      <div class="grid">
+        <div>
+          <label for="method">Método</label>
+          <select id="method">
+            <option>GET</option>
+            <option>POST</option>
+            <option>PUT</option>
+            <option>DELETE</option>
+          </select>
+        </div>
+        <div>
+          <label for="path">Endpoint</label>
+          <input id="path" value="/api/estudantes">
+        </div>
       </div>
-    </div>
-    <label for="body" style="margin-top:12px">Corpo JSON (POST ou PUT)</label>
-    <textarea id="body" placeholder='{"nome":"Maria","matricula":"2026001","email":"maria@escola.com"}'></textarea>
-    <div class="actions"><button id="send">Enviar requisição</button></div>
-    <div id="status" class="status"></div>
-  </section>
+      <label for="body" style="margin-top:12px">Corpo JSON (POST ou PUT)</label>
+      <textarea id="body" placeholder='{"nome":"Maria","matricula":"2026001","email":"maria@escola.com"}'></textarea>
+      <div class="actions"><button id="send">Enviar requisição</button></div>
+      <div id="status" class="status"></div>
+    </section>
 
-  <section class="panel">
-    <h2>Resposta</h2>
-    <pre id="response">Nenhuma requisição realizada.</pre>
-  </section>
-</main>
+    <section class="panel">
+      <h2>Resposta</h2>
+      <pre id="response">Nenhuma requisição realizada.</pre>
+    </section>
+  </main>
 
-<script>
-  const baseUrlInput = document.querySelector("#baseUrl");
-  const statusElement = document.querySelector("#status");
-  const responseElement = document.querySelector("#response");
-  baseUrlInput.value = localStorage.getItem("apiBaseUrl") || "";
+  <script>
+    const baseUrlInput = document.querySelector("#baseUrl");
+    const statusElement = document.querySelector("#status");
+    const responseElement = document.querySelector("#response");
+    baseUrlInput.value = localStorage.getItem("apiBaseUrl") || "";
 
-  function getBaseUrl() {
-    return baseUrlInput.value.trim().replace(/\/+$/, "");
-  }
-
-  document.querySelector("#saveUrl").addEventListener("click", () => {
-    const baseUrl = getBaseUrl();
-    if (!/^https?:\/\//i.test(baseUrl)) {
-      setStatus("Informe uma URL HTTP ou HTTPS.", "error");
-      return;
-    }
-    localStorage.setItem("apiBaseUrl", baseUrl);
-    setStatus("URL da API salva.", "ok");
-  });
-
-  document.querySelector("#clearUrl").addEventListener("click", () => {
-    localStorage.removeItem("apiBaseUrl");
-    baseUrlInput.value = "";
-    setStatus("URL removida.", "ok");
-  });
-
-  document.querySelector("#send").addEventListener("click", async () => {
-    const baseUrl = getBaseUrl();
-    if (!baseUrl) {
-      setStatus("Configure a URL pública da API.", "error");
-      return;
+    function getBaseUrl() {
+      return baseUrlInput.value.trim().replace(/\/+$/, "");
     }
 
-    const method = document.querySelector("#method").value;
-    const path = document.querySelector("#path").value.trim();
-    const bodyText = document.querySelector("#body").value.trim();
-    const options = { method, headers: { "Accept": "application/json" } };
-
-    if (bodyText && ["POST", "PUT"].includes(method)) {
-      try {
-        options.headers["Content-Type"] = "application/json";
-        options.body = JSON.stringify(JSON.parse(bodyText));
-      } catch {
-        setStatus("O corpo não contém JSON válido.", "error");
+    document.querySelector("#saveUrl").addEventListener("click", () => {
+      const baseUrl = getBaseUrl();
+      if (!/^https?:\/\//i.test(baseUrl)) {
+        setStatus("Informe uma URL HTTP ou HTTPS.", "error");
         return;
       }
-    }
+      localStorage.setItem("apiBaseUrl", baseUrl);
+      setStatus("URL da API salva.", "ok");
+    });
 
-    setStatus("Enviando...", "");
-    try {
-      const response = await fetch(baseUrl + (path.startsWith("/") ? path : "/" + path), options);
-      const text = await response.text();
-      let output = text;
-      try { output = JSON.stringify(JSON.parse(text), null, 2); } catch {}
-      responseElement.textContent = output || "(resposta sem corpo)";
-      setStatus(`${response.status} ${response.statusText}`, response.ok ? "ok" : "error");
-    } catch (error) {
-      responseElement.textContent = String(error);
-      setStatus("Não foi possível conectar à API. Verifique URL, CORS e disponibilidade.", "error");
-    }
-  });
+    document.querySelector("#clearUrl").addEventListener("click", () => {
+      localStorage.removeItem("apiBaseUrl");
+      baseUrlInput.value = "";
+      setStatus("URL removida.", "ok");
+    });
 
-  function setStatus(message, type) {
-    statusElement.textContent = message;
-    statusElement.className = "status" + (type ? " " + type : "");
-  }
-</script>
+    document.querySelector("#send").addEventListener("click", async () => {
+      const baseUrl = getBaseUrl();
+      if (!baseUrl) {
+        setStatus("Configure a URL pública da API.", "error");
+        return;
+      }
+
+      const method = document.querySelector("#method").value;
+      const path = document.querySelector("#path").value.trim();
+      const bodyText = document.querySelector("#body").value.trim();
+      const options = { method, headers: { "Accept": "application/json" } };
+
+      if (bodyText && ["POST", "PUT"].includes(method)) {
+        try {
+          options.headers["Content-Type"] = "application/json";
+          options.body = JSON.stringify(JSON.parse(bodyText));
+        } catch {
+          setStatus("O corpo não contém JSON válido.", "error");
+          return;
+        }
+      }
+
+      setStatus("Enviando...", "");
+      try {
+        const response = await fetch(baseUrl + (path.startsWith("/") ? path : "/" + path), options);
+        const text = await response.text();
+        let output = text;
+        try { output = JSON.stringify(JSON.parse(text), null, 2); } catch { }
+        responseElement.textContent = output || "(resposta sem corpo)";
+        setStatus(`${response.status} ${response.statusText}`, response.ok ? "ok" : "error");
+      } catch (error) {
+        responseElement.textContent = String(error);
+        setStatus("Não foi possível conectar à API. Verifique URL, CORS e disponibilidade.", "error");
+      }
+    });
+
+    function setStatus(message, type) {
+      statusElement.textContent = message;
+      statusElement.className = "status" + (type ? " " + type : "");
+    }
+  </script>
 </body>
+
 </html>
