@@ -4,9 +4,9 @@ API REST em Spring Boot para gerenciamento de estudantes, professores, disciplin
 
 ## Interface web
 
-Abra `index.html` ou acesse a GitHub Pages deste repositório. Informe a URL pública do backend no campo exibido na página.
+Abra `index.html` ou acesse a GitHub Pages deste repositório. Depois de publicar o backend, informe a URL pública dele no campo da interface.
 
-Exemplo: `https://sua-api.onrender.com`
+Exemplo: `https://sua-api.up.railway.app`
 
 ## Endpoints
 
@@ -20,10 +20,12 @@ Exemplo: `https://sua-api.onrender.com`
 - `GET, PUT, DELETE /api/classificacoes/{id}`
 - `GET /api/classificacoes/estudante/{estudanteId}`
 
-## Variáveis de ambiente do backend
+## Publicar o backend no Railway
 
-- `DB_URL`
-- `DB_USERNAME`
-- `DB_PASSWORD`
+1. Crie um projeto no Railway e adicione um serviço MySQL.
+2. Adicione este repositório como outro serviço. O `Dockerfile` da raiz será detectado automaticamente.
+3. No serviço da API, configure as variáveis `MYSQLHOST`, `MYSQLPORT`, `MYSQLUSER`, `MYSQLPASSWORD` e `MYSQLDATABASE` para referenciar as variáveis do serviço MySQL. No Railway, use o seletor de variáveis para criar cada referência; o nome do serviço pode ser diferente de `MySQL`.
+4. Gere um domínio público nas configurações de rede do serviço da API.
+5. Abra a GitHub Pages e informe esse domínio no campo “URL pública da API”.
 
-O backend precisa estar publicado em um serviço compatível com Spring Boot e conectado a um banco MySQL. GitHub Pages hospeda apenas a interface estática.
+Também é possível configurar `DB_URL`, `DB_USERNAME` e `DB_PASSWORD`, que têm prioridade sobre as variáveis `MYSQL*`. O GitHub Pages hospeda apenas a interface estática; o backend e o banco precisam estar ativos no Railway.
