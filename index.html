@@ -55,9 +55,15 @@
     }
     .brand h1 { margin: 0; font-size: 20px; }
     .brand p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
-    .api-config { display: flex; align-items: center; gap: 8px; }
+    .api-config {
+      display: grid;
+      grid-template-columns: minmax(0, 280px) auto auto;
+      align-items: center;
+      gap: 8px;
+    }
     .api-config input {
-      width: 280px;
+      width: 100%;
+      min-width: 0;
       height: 40px;
       border: 1px solid var(--line);
       border-radius: 8px;
@@ -204,12 +210,17 @@
     #toast.success { background: var(--success); }
     @media (max-width: 760px) {
       .header-inner { align-items: flex-start; flex-direction: column; padding-top: 14px; padding-bottom: 14px; }
-      .api-config, .api-config input { width: 100%; }
-      .api-config { box-sizing: border-box; }
+      .api-config { width: 100%; box-sizing: border-box; grid-template-columns: minmax(0, 1fr) auto auto; }
+      .api-config input { width: 100%; }
       .stats { grid-template-columns: 1fr 1fr; }
       .form-grid { grid-template-columns: 1fr; }
       .field.full { grid-column: auto; }
       th, td { padding-left: 14px; padding-right: 14px; }
+    }
+    @media (max-width: 420px) {
+      .api-config { grid-template-columns: 1fr 1fr; }
+      .api-config input { grid-column: 1 / -1; }
+      .api-config button { width: 100%; }
     }
   </style>
 </head>
@@ -224,7 +235,8 @@
         </div>
       </div>
       <div class="api-config">
-        <input id="apiUrl" type="url" placeholder="https://sua-api.up.railway.app" aria-label="URL pública da API">
+        <input id="apiUrl" type="url" placeholder="http://localhost:8080" aria-label="URL da API">
+        <button id="useLocalApi" class="button-secondary" type="button">Localhost</button>
         <button id="saveApiUrl" class="button-primary" type="button">Conectar</button>
       </div>
     </div>
@@ -502,6 +514,10 @@
       localStorage.setItem("escolaApiUrl", url);
       showToast("URL da API atualizada.", "success");
       loadAll();
+    });
+
+    document.getElementById("useLocalApi").addEventListener("click", () => {
+      document.getElementById("apiUrl").value = "http://localhost:8080";
     });
 
     const savedUrl = localStorage.getItem("escolaApiUrl");

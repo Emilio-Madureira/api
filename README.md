@@ -4,9 +4,11 @@ API REST em Spring Boot para gerenciamento de estudantes, professores, disciplin
 
 ## Interface web
 
-Abra `index.html` ou acesse a GitHub Pages deste repositório. Depois de publicar o backend, informe a URL pública dele no campo da interface.
+Abra `index.html` ou acesse a GitHub Pages deste repositório. Para usar uma API local, clique em **Localhost** para preencher `http://localhost:8080` e depois clique em **Conectar**. O backend local precisa estar em execução e conectado a um MySQL local, por padrão em `localhost:3306`.
 
 Exemplo: `https://sua-api.up.railway.app`
+
+Depois de publicar o backend, informe a URL pública dele no campo da interface.
 
 ## Endpoints
 
