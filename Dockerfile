@@ -3,6 +3,7 @@ WORKDIR /workspace
 COPY pom.xml mvnw ./
 COPY .mvn .mvn
 RUN chmod +x mvnw
+COPY index.html ./
 COPY src src
 RUN ./mvnw -B -DskipTests package
 
