@@ -1,29 +1,515 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>API Escola</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Escolar</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #111827;
-      --card: #1f2937;
-      --line: #374151;
-      --text: #f9fafb;
-      --muted: #9ca3af;
-      --accent: #60a5fa;
-      --ok: #34d399;
-      --error: #f87171;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --ink: #172033;
+      --muted: #64748b;
+      --line: #dfe6ef;
+      --surface: #ffffff;
+      --background: #f4f7fb;
+      --danger: #dc2626;
+      --success: #15803d;
+      --shadow: 0 10px 30px rgba(30, 64, 175, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--background);
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner, main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    .header-inner {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--blue);
+      color: white;
+      font-size: 21px;
+      font-weight: 800;
+    }
+    .brand h1 { margin: 0; font-size: 20px; }
+    .brand p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+    .api-config { display: flex; align-items: center; gap: 8px; }
+    .api-config input {
+      width: 280px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0 12px;
+      font: inherit;
+      font-size: 13px;
+    }
+    button {
+      border: 0;
+      border-radius: 8px;
+      min-height: 40px;
+      padding: 0 15px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .button-primary { background: var(--blue); color: white; }
+    .button-primary:hover { background: var(--blue-dark); }
+    .button-secondary { background: #eef3fb; color: #36516f; }
+    .button-danger { background: #fee2e2; color: var(--danger); }
+    main { padding-top: 28px; padding-bottom: 48px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 17px;
+      box-shadow: var(--shadow);
+    }
+    .stat span { display: block; color: var(--muted); font-size: 13px; }
+    .stat strong { display: block; margin-top: 6px; font-size: 27px; }
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto;
+    }
+    .tab {
+      background: transparent;
+      border-radius: 8px 8px 0 0;
+      color: var(--muted);
+      min-height: 44px;
+      border-bottom: 3px solid transparent;
+    }
+    .tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 17px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .card-header h2 { margin: 0; font-size: 17px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      padding: 14px 20px;
+      border-bottom: 1px solid #edf1f6;
+      text-align: left;
+      font-size: 14px;
+    }
+    th {
+      background: #fafbfd;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    .actions { display: flex; gap: 7px; justify-content: flex-end; }
+    .actions button { min-height: 34px; padding: 0 10px; font-size: 12px; }
+    .empty { padding: 38px 20px; text-align: center; color: var(--muted); }
+    dialog {
+      width: min(520px, calc(100% - 32px));
+      border: 0;
+      border-radius: 14px;
+      padding: 0;
+      box-shadow: 0 24px 70px rgba(15, 23, 42, 0.25);
+    }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.45); }
+    .dialog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .dialog-header h2 { margin: 0; font-size: 18px; }
+    .close { background: transparent; color: var(--muted); font-size: 22px; min-height: 32px; padding: 0 8px; }
+    form { padding: 20px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field.full { grid-column: 1 / -1; }
+    label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 700; }
+    input, select, textarea {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font: inherit;
+      background: white;
+    }
+    textarea { min-height: 78px; resize: vertical; }
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    #toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      max-width: 380px;
+      padding: 13px 16px;
+      border-radius: 9px;
+      color: white;
+      background: var(--ink);
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.22);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: 0.2s ease;
+      z-index: 100;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+    #toast.error { background: var(--danger); }
+    #toast.success { background: var(--success); }
+    @media (max-width: 760px) {
+      .header-inner { align-items: flex-start; flex-direction: column; padding-top: 14px; padding-bottom: 14px; }
+      .api-config, .api-config input { width: 100%; }
+      .api-config { box-sizing: border-box; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      th, td { padding-left: 14px; padding-right: 14px; }
     }
   </style>
-
 </head>
-
 <body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">E</div>
+        <div>
+          <h1>Sistema Escolar</h1>
+          <p>Gerenciamento acadêmico</p>
+        </div>
+      </div>
+      <div class="api-config">
+        <input id="apiUrl" type="url" placeholder="https://sua-api.up.railway.app" aria-label="URL pública da API">
+        <button id="saveApiUrl" class="button-primary" type="button">Conectar</button>
+      </div>
+    </div>
+  </header>
 
+  <main>
+    <section class="stats" aria-label="Resumo">
+      <article class="stat"><span>Estudantes</span><strong id="count-estudantes">0</strong></article>
+      <article class="stat"><span>Professores</span><strong id="count-professores">0</strong></article>
+      <article class="stat"><span>Disciplinas</span><strong id="count-disciplinas">0</strong></article>
+      <article class="stat"><span>Classificações</span><strong id="count-classificacoes">0</strong></article>
+    </section>
+
+    <nav class="tabs" aria-label="Seções">
+      <button class="tab active" type="button" data-tab="estudantes">Estudantes</button>
+      <button class="tab" type="button" data-tab="professores">Professores</button>
+      <button class="tab" type="button" data-tab="disciplinas">Disciplinas</button>
+      <button class="tab" type="button" data-tab="classificacoes">Classificações</button>
+    </nav>
+
+    <section id="estudantes" class="panel active">
+      <div class="card">
+        <div class="card-header"><h2>Estudantes</h2><button class="button-primary" type="button" data-add="estudantes">Novo estudante</button></div>
+        <div class="table-wrap"><table><thead><tr><th>ID</th><th>Nome</th><th>Matrícula</th><th>E-mail</th><th></th></tr></thead><tbody id="table-estudantes"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="professores" class="panel">
+      <div class="card">
+        <div class="card-header"><h2>Professores</h2><button class="button-primary" type="button" data-add="professores">Novo professor</button></div>
+        <div class="table-wrap"><table><thead><tr><th>ID</th><th>Nome</th><th>E-mail</th><th>Especialidade</th><th></th></tr></thead><tbody id="table-professores"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="disciplinas" class="panel">
+      <div class="card">
+        <div class="card-header"><h2>Disciplinas</h2><button class="button-primary" type="button" data-add="disciplinas">Nova disciplina</button></div>
+        <div class="table-wrap"><table><thead><tr><th>ID</th><th>Nome</th><th>Carga horária</th><th>Professor</th><th></th></tr></thead><tbody id="table-disciplinas"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="classificacoes" class="panel">
+      <div class="card">
+        <div class="card-header"><h2>Classificações</h2><button class="button-primary" type="button" data-add="classificacoes">Nova classificação</button></div>
+        <div class="table-wrap"><table><thead><tr><th>ID</th><th>Estudante</th><th>Disciplina</th><th>Nota</th><th>Observação</th><th></th></tr></thead><tbody id="table-classificacoes"></tbody></table></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="entityDialog">
+    <div class="dialog-header">
+      <h2 id="dialogTitle">Cadastrar</h2>
+      <button class="close" type="button" aria-label="Fechar">&times;</button>
+    </div>
+    <form id="entityForm">
+      <div id="formFields" class="form-grid"></div>
+      <div class="form-actions">
+        <button class="button-secondary" type="button" id="cancelForm">Cancelar</button>
+        <button class="button-primary" type="submit" id="submitForm">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" role="status"></div>
+
+  <script>
+    const state = { estudantes: [], professores: [], disciplinas: [], classificacoes: [] };
+    let activeEntity = null;
+    let editingId = null;
+    let toastTimer = null;
+
+    function normalizedApiUrl() {
+      let url = document.getElementById("apiUrl").value.trim();
+      if (!url) url = window.location.origin === "null" ? "http://localhost:8080" : window.location.origin;
+      return url.replace(/\/+$/, "");
+    }
+
+    function escapeHtml(value) {
+      return String(value == null ? "" : value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function showToast(message, type = "") {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.className = type ? `show ${type}` : "show";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.className = "", 3200);
+    }
+
+    async function api(path, options = {}) {
+      const response = await fetch(normalizedApiUrl() + path, {
+        ...options,
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) }
+      });
+      if (!response.ok) {
+        let message = `Erro ${response.status}`;
+        try {
+          const body = await response.json();
+          message = body.message || body.error || Object.values(body).join(" | ") || message;
+        } catch (_) {}
+        throw new Error(message);
+      }
+      return response.status === 204 ? null : response.json();
+    }
+
+    async function loadAll() {
+      try {
+        const [estudantes, professores, disciplinas, classificacoes] = await Promise.all([
+          api("/api/estudantes"),
+          api("/api/professores"),
+          api("/api/disciplinas"),
+          api("/api/classificacoes")
+        ]);
+        state.estudantes = estudantes;
+        state.professores = professores;
+        state.disciplinas = disciplinas;
+        state.classificacoes = classificacoes;
+        renderAll();
+      } catch (error) {
+        showToast(error.message, "error");
+      }
+    }
+
+    function renderAll() {
+      for (const entity of Object.keys(state)) {
+        document.getElementById(`count-${entity}`).textContent = state[entity].length;
+      }
+      renderEstudantes();
+      renderProfessores();
+      renderDisciplinas();
+      renderClassificacoes();
+    }
+
+    function emptyRow(columns) {
+      return `<tr><td colspan="${columns}" class="empty">Nenhum registro encontrado</td></tr>`;
+    }
+
+    function actionButtons(entity, id) {
+      return `<div class="actions">
+        <button class="button-secondary" type="button" data-edit="${entity}" data-id="${id}">Editar</button>
+        <button class="button-danger" type="button" data-delete="${entity}" data-id="${id}">Excluir</button>
+      </div>`;
+    }
+
+    function renderEstudantes() {
+      document.getElementById("table-estudantes").innerHTML = state.estudantes.length
+        ? state.estudantes.map(item => `<tr><td>${item.id}</td><td>${escapeHtml(item.nome)}</td><td>${escapeHtml(item.matricula)}</td><td>${escapeHtml(item.email)}</td><td>${actionButtons("estudantes", item.id)}</td></tr>`).join("")
+        : emptyRow(5);
+    }
+
+    function renderProfessores() {
+      document.getElementById("table-professores").innerHTML = state.professores.length
+        ? state.professores.map(item => `<tr><td>${item.id}</td><td>${escapeHtml(item.nome)}</td><td>${escapeHtml(item.email)}</td><td>${escapeHtml(item.especialidade)}</td><td>${actionButtons("professores", item.id)}</td></tr>`).join("")
+        : emptyRow(5);
+    }
+
+    function renderDisciplinas() {
+      document.getElementById("table-disciplinas").innerHTML = state.disciplinas.length
+        ? state.disciplinas.map(item => `<tr><td>${item.id}</td><td>${escapeHtml(item.nome)}</td><td>${escapeHtml(item.cargaHoraria)} h</td><td>${escapeHtml(item.professor?.nome)}</td><td>${actionButtons("disciplinas", item.id)}</td></tr>`).join("")
+        : emptyRow(5);
+    }
+
+    function renderClassificacoes() {
+      document.getElementById("table-classificacoes").innerHTML = state.classificacoes.length
+        ? state.classificacoes.map(item => `<tr><td>${item.id}</td><td>${escapeHtml(item.estudante?.nome)}</td><td>${escapeHtml(item.disciplina?.nome)}</td><td>${item.nota}</td><td>${escapeHtml(item.observacao)}</td><td>${actionButtons("classificacoes", item.id)}</td></tr>`).join("")
+        : emptyRow(6);
+    }
+
+    function options(items, valueKey, labelKey) {
+      return items.map(item => `<option value="${item[valueKey]}">${escapeHtml(item[labelKey])}</option>`).join("");
+    }
+
+    function openDialog(entity, item = null) {
+      activeEntity = entity;
+      editingId = item?.id ?? null;
+      const titles = { estudantes: "estudante", professores: "professor", disciplinas: "disciplina", classificacoes: "classificação" };
+      document.getElementById("dialogTitle").textContent = item ? `Editar ${titles[entity]}` : `Novo ${titles[entity]}`;
+
+      let fields = "";
+      if (entity === "estudantes") {
+        fields = `
+          <div class="field full"><label for="nome">Nome</label><input id="nome" name="nome" required value="${escapeHtml(item?.nome)}"></div>
+          <div class="field"><label for="matricula">Matrícula</label><input id="matricula" name="matricula" required value="${escapeHtml(item?.matricula)}"></div>
+          <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" required value="${escapeHtml(item?.email)}"></div>`;
+      } else if (entity === "professores") {
+        fields = `
+          <div class="field full"><label for="nome">Nome</label><input id="nome" name="nome" required value="${escapeHtml(item?.nome)}"></div>
+          <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" required value="${escapeHtml(item?.email)}"></div>
+          <div class="field"><label for="especialidade">Especialidade</label><input id="especialidade" name="especialidade" required value="${escapeHtml(item?.especialidade)}"></div>`;
+      } else if (entity === "disciplinas") {
+        fields = `
+          <div class="field full"><label for="nome">Nome</label><input id="nome" name="nome" required value="${escapeHtml(item?.nome)}"></div>
+          <div class="field"><label for="cargaHoraria">Carga horária</label><input id="cargaHoraria" name="cargaHoraria" type="number" min="1" required value="${item?.cargaHoraria ?? ""}"></div>
+          <div class="field"><label for="professorId">Professor</label><select id="professorId" name="professorId" required><option value="">Selecione</option>${options(state.professores, "id", "nome")}</select></div>`;
+      } else {
+        fields = `
+          <div class="field"><label for="estudanteId">Estudante</label><select id="estudanteId" name="estudanteId" required><option value="">Selecione</option>${options(state.estudantes, "id", "nome")}</select></div>
+          <div class="field"><label for="disciplinaId">Disciplina</label><select id="disciplinaId" name="disciplinaId" required><option value="">Selecione</option>${options(state.disciplinas, "id", "nome")}</select></div>
+          <div class="field"><label for="nota">Nota</label><input id="nota" name="nota" type="number" min="0" max="20" step="0.1" required value="${item?.nota ?? ""}"></div>
+          <div class="field"><label for="observacao">Observação</label><textarea id="observacao" name="observacao">${escapeHtml(item?.observacao)}</textarea></div>`;
+      }
+      document.getElementById("formFields").innerHTML = fields;
+      if (entity === "disciplinas" && item?.professor?.id) document.getElementById("professorId").value = item.professor.id;
+      if (entity === "classificacoes") {
+        if (item?.estudante?.id) document.getElementById("estudanteId").value = item.estudante.id;
+        if (item?.disciplina?.id) document.getElementById("disciplinaId").value = item.disciplina.id;
+      }
+      document.getElementById("entityDialog").showModal();
+    }
+
+    function closeDialog() {
+      document.getElementById("entityDialog").close();
+      editingId = null;
+    }
+
+    async function submitEntity(event) {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(event.target).entries());
+      let payload;
+      if (activeEntity === "estudantes") payload = { nome: data.nome, matricula: data.matricula, email: data.email };
+      if (activeEntity === "professores") payload = { nome: data.nome, email: data.email, especialidade: data.especialidade };
+      if (activeEntity === "disciplinas") payload = { nome: data.nome, cargaHoraria: Number(data.cargaHoraria), professor: { id: Number(data.professorId) } };
+      if (activeEntity === "classificacoes") payload = { nota: Number(data.nota), observacao: data.observacao, estudante: { id: Number(data.estudanteId) }, disciplina: { id: Number(data.disciplinaId) } };
+
+      const method = editingId ? "PUT" : "POST";
+      const path = `/api/${activeEntity}${editingId ? `/${editingId}` : ""}`;
+      try {
+        await api(path, { method, body: JSON.stringify(payload) });
+        closeDialog();
+        showToast(editingId ? "Registro atualizado." : "Registro criado.", "success");
+        await loadAll();
+      } catch (error) {
+        showToast(error.message, "error");
+      }
+    }
+
+    async function deleteEntity(entity, id) {
+      if (!confirm("Deseja realmente excluir este registro?")) return;
+      try {
+        await api(`/api/${entity}/${id}`, { method: "DELETE" });
+        showToast("Registro excluído.", "success");
+        await loadAll();
+      } catch (error) {
+        showToast(error.message, "error");
+      }
+    }
+
+    document.querySelectorAll(".tab").forEach(tab => tab.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(item => item.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(item => item.classList.remove("active"));
+      tab.classList.add("active");
+      document.getElementById(tab.dataset.tab).classList.add("active");
+    }));
+
+    document.querySelectorAll("[data-add]").forEach(button => button.addEventListener("click", () => openDialog(button.dataset.add)));
+    document.querySelector(".close").addEventListener("click", closeDialog);
+    document.getElementById("cancelForm").addEventListener("click", closeDialog);
+    document.getElementById("entityForm").addEventListener("submit", submitEntity);
+
+    document.addEventListener("click", event => {
+      const edit = event.target.closest("[data-edit]");
+      const remove = event.target.closest("[data-delete]");
+      if (edit) {
+        const item = state[edit.dataset.edit].find(record => String(record.id) === edit.dataset.id);
+        openDialog(edit.dataset.edit, item);
+      }
+      if (remove) deleteEntity(remove.dataset.delete, remove.dataset.id);
+    });
+
+    document.getElementById("saveApiUrl").addEventListener("click", () => {
+      const url = document.getElementById("apiUrl").value.trim().replace(/\/+$/, "");
+      localStorage.setItem("escolaApiUrl", url);
+      showToast("URL da API atualizada.", "success");
+      loadAll();
+    });
+
+    const savedUrl = localStorage.getItem("escolaApiUrl");
+    if (savedUrl) document.getElementById("apiUrl").value = savedUrl;
+    else if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
+      document.getElementById("apiUrl").value = window.location.origin;
+    }
+    loadAll();
   </script>
 </body>
-
 </html>
