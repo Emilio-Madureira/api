@@ -5,5 +5,6 @@ import org.springframework.stereotype.Repository;
 import com.escola.api.model.Professor;
 
 @Repository
+
 public interface ProfessorRepository extends JpaRepository<Professor, Long> {
 }
